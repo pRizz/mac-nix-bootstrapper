@@ -1,0 +1,2 @@
+# shellcheck options
+external-sources=true

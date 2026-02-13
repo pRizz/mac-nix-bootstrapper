@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Shell syntax
+        run: bash -n bootstrap.sh
+
+      - name: ShellCheck
+        run: shellcheck bootstrap.sh scripts/check-neutrality.sh tests/smoke.sh
+
+      - name: Neutrality check
+        run: ./scripts/check-neutrality.sh
+
+      - name: Smoke tests
+        run: ./tests/smoke.sh
