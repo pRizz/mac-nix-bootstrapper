@@ -1,5 +1,9 @@
 # mac-nix-bootstrapper
 
+> **⚠️ WARNING — EXPERIMENTAL & PARTIALLY UNTESTED**
+>
+> This bootstrapper is not yet fully tested. Use with caution: review the scripts before running, test in a disposable or non-production environment (VM or spare machine), and ensure you have backups. The author and maintainers accept no responsibility for unintended system changes.
+
 > Bootstrap a modern macOS machine into a nix-darwin + Home Manager setup with an idempotent, confirm-before-apply workflow.
 
 ## Quick Start
